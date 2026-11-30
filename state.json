@@ -1,17 +1,10 @@
 {
  "edits": {},
  "fails": {},
- "handled": {},
+ "handled": {
+  "Ugwp5iM9KZqcjonXudV4AaABAg": "2026-11-30T18:04:10.137504+00:00"
+ },
  "pending": {
-  "42461da3bc07": {
-   "author": "@anicma",
-   "comment_id": "Ugwp5iM9KZqcjonXudV4AaABAg",
-   "created": "2026-11-30T18:00:11.389561+00:00",
-   "reply": "Spot on, most modern historians place Mount Sinai in the Jabal al-Lawz range in northwestern Saudi Arabia rather than the traditional Sinai Peninsula! What other Biblical geography sites should we map out next?",
-   "text": "Spot on, most modern historians place Mount Sinai in the Jabal al-Lawz range in northwestern Saudi Arabia rather than the traditional Sinai Peninsula! What other Biblical geography sites should we map out next?",
-   "tg_msg": 5,
-   "thread_id": "Ugwp5iM9KZqcjonXudV4AaABAg"
-  },
   "bc62ffe9eb15": {
    "author": "@MacBernie2",
    "comment_id": "UgyuTHznnLUE-42yM9J4AaABAg",
@@ -23,7 +16,7 @@
   }
  },
  "since": "2026-11-29T17:55:22.449809+00:00",
- "tg_offset": 557472940,
+ "tg_offset": 557472943,
  "watch": {
   "Ugw0YG1G5dvHwoYXMf14AaABAg": "2026-11-25T18:45:34+00:00",
   "Ugw2nG5KHEEVUxT4Uvh4AaABAg": "2026-11-10T02:03:04+00:00",
@@ -37,6 +30,7 @@
   "Ugwl9W4ommycxYTMnv54AaABAg": "2026-11-23T16:44:26+00:00",
   "UgwmZRrv4VWXffeKGDB4AaABAg": "2026-11-15T16:56:18+00:00",
   "UgwoyrwfiS3KmWbwW0d4AaABAg": "2026-11-25T03:58:37+00:00",
+  "Ugwp5iM9KZqcjonXudV4AaABAg": "2026-11-30T18:04:10.137479+00:00",
   "Ugws4Hpvkw_62BOh1kV4AaABAg": "2026-11-30T16:19:30+00:00",
   "UgwsPKWWKp3HHxU08CF4AaABAg": "2026-11-29T15:21:37+00:00",
   "UgwvfxptAB7YRfXXrAp4AaABAg": "2026-11-11T15:03:01+00:00",
