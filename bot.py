@@ -270,6 +270,27 @@ Return ONLY this JSON:
 """
 
 
+STEP3 = """
+You are a strict fact-checker. You get a draft YouTube reply and Wikipedia extracts.
+1. List every factual claim in the draft (names, dates, numbers, places, events, "historians say", who did what).
+2. For each claim, find a sentence in the extracts that directly supports it. Paraphrase is fine; a guess is not.
+3. A claim is unsupported if no extract sentence clearly backs it, or if the draft states it more strongly than the extracts do.
+Opinions and questions to the viewer are not claims.
+Return ONLY this JSON:
+{"claims": [{"claim": "...", "supported": true|false, "evidence": "<short quote from the extracts or empty>"}],
+ "all_supported": true|false}
+"""
+
+
+def verify(reply, block):
+    """Independent second pass: every factual claim must be backed by the extracts."""
+    res = parse_json(ask_model(STEP3, f"Draft reply:\n{reply}\n\nWikipedia extracts:\n\n{block}"))
+    claims = res.get("claims") or []
+    bad = [c.get("claim", "") for c in claims if not c.get("supported")]
+    ok = bool(res.get("all_supported")) and not bad
+    return ok, bad
+
+
 def ask_ai(title, th, target):
     convo = ([th["top"]] + th["replies"])[-15:]
     lines = "\n".join(f"[{c['author']}] {c['text']}" for c in convo)
@@ -287,8 +308,10 @@ def ask_ai(title, th, target):
     if cat in ("spam", "ignore"):
         return {"category": cat, "reply": "", "reason": str(plan.get("reason", "")), "sources": []}
     if cat == "simple":
-        return {"category": cat, "reply": clean_reply(plan.get("reply", "")),
-                "reason": str(plan.get("reason", "")), "sources": []}
+        reply = clean_reply(plan.get("reply", ""))
+        if not re.search(r"\d|\b(king|emperor|empire|war|battle|century|bc|ad|historians?)\b", reply, re.I):
+            return {"category": cat, "reply": reply, "reason": str(plan.get("reason", "")), "sources": []}
+        cat = "factual"  # a "simple" reply that slips in facts goes through the fact-check
 
     queries = [str(q) for q in (plan.get("searches") or []) if str(q).strip()][:3] or [title]
     sources = wiki_sources(queries)
@@ -301,8 +324,15 @@ def ask_ai(title, th, target):
     if not ans.get("supported") or not str(ans.get("reply", "")).strip():
         return {"category": cat, "reply": "", "sources": used,
                 "reason": "❓ Not verifiable from Wikipedia: " + str(ans.get("reason", ""))[:200]}
-    return {"category": cat, "reply": clean_reply(ans["reply"]), "sources": used,
-            "reason": "✔️ Checked against Wikipedia. " + str(ans.get("reason", ""))}
+    reply = clean_reply(ans["reply"])
+    ok, bad = verify(reply, block)
+    if not ok:
+        print(f"verify rejected draft for {target['author']}: {bad}")
+        return {"category": cat, "reply": "", "sources": used,
+                "reason": "❓ Draft failed the fact-check and was discarded"
+                          + (f" (unsupported: {'; '.join(bad)[:180]})" if bad else "") + ". Skip this one or ask me."}
+    return {"category": cat, "reply": reply, "sources": used,
+            "reason": "✔️ Double-checked: every claim matched Wikipedia. " + str(ans.get("reason", ""))}
 
 
 def wiki_sources(queries, max_pages=4):
