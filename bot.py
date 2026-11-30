@@ -4,7 +4,7 @@
 Runs on GitHub Actions every ~10 minutes:
   1. Applies any Telegram decisions (Post / Edit / Skip) made since the last run.
   2. Finds new comments on the channel, plus new replies in threads the channel has joined.
-  3. Asks Claude for a fact-checked draft and a category.
+  3. Asks the AI (Gemini, or Claude if configured) for a fact-checked draft and a category.
   4. "simple" comments are replied to automatically; factual/sensitive ones go to
      Telegram for approval; spam is reported; "ignore" is skipped.
 State (what has been handled, pending approvals) lives in state.json, committed back to the repo.
@@ -33,7 +33,7 @@ WATCH_DAYS = 30          # keep following threads we replied in for this long
 PENDING_DAYS = 7         # Telegram drafts expire after this
 MAX_FAILS = 3            # give up on a comment after this many errors
 
-# Double safety net: even if Claude says "simple", these topics always need approval.
+# Double safety net: even if the AI says "simple", these topics always need approval.
 SENSITIVE = re.compile(
     r"israel|palestin|jew|juda|zion|gaza|hamas|idf|muslim|islam|allah|quran|koran|prophet|"
     r"christ|jesus|bible|church|hindu|sikh|caste|genocide|holocaust|terror|nazi|hitler|"
@@ -241,8 +241,12 @@ def find_candidates(threads, my_id, my_names, state, since):
     return out
 
 
-# ----------------------------------------------------------------- Claude
-def ask_claude(title, th, target):
+# ----------------------------------------------------------------- AI drafting
+GEMINI = "https://generativelanguage.googleapis.com/v1beta"
+_gemini_model = None
+
+
+def ask_ai(title, th, target):
     convo = ([th["top"]] + th["replies"])[-15:]
     lines = "\n".join(f"[{c['author']}] {c['text']}" for c in convo)
     user = (
@@ -252,6 +256,59 @@ def ask_claude(title, th, target):
     )
     with open(PROMPT_FILE, encoding="utf-8") as f:
         system = f.read()
+    if os.environ.get("GEMINI_API_KEY", "").strip():
+        return ask_gemini(system, user)
+    return ask_claude(system, user)
+
+
+def gemini_model(key):
+    """Use GEMINI_MODEL if set, otherwise pick the newest stable Flash model on the account."""
+    global _gemini_model
+    if _gemini_model:
+        return _gemini_model
+    forced = os.environ.get("GEMINI_MODEL", "").strip()
+    if forced:
+        _gemini_model = forced
+        return forced
+    r = requests.get(f"{GEMINI}/models", headers={"x-goog-api-key": key}, params={"pageSize": 1000}, timeout=30)
+    r.raise_for_status()
+    best = None
+    for m in r.json().get("models", []):
+        name = m["name"].split("/", 1)[-1]
+        if ("generateContent" not in m.get("supportedGenerationMethods", [])
+                or not re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-flash", name)):
+            continue  # skip lite/image/preview/tts variants
+        ver = float(re.match(r"gemini-(\d+(?:\.\d+)?)", name).group(1))
+        if not best or ver > best[0]:
+            best = (ver, name)
+    _gemini_model = best[1] if best else "gemini-flash-latest"
+    print(f"Using Gemini model {_gemini_model}")
+    return _gemini_model
+
+
+def ask_gemini(system, user):
+    key = os.environ["GEMINI_API_KEY"].strip()
+    model = gemini_model(key)
+    body = {
+        "system_instruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "tools": [{"google_search": {}}],   # lets it fact-check on the web
+    }
+    for attempt in range(2):
+        r = requests.post(f"{GEMINI}/models/{model}:generateContent", headers={"x-goog-api-key": key},
+                          json=body, timeout=180)
+        if r.ok:
+            break
+        if attempt == 0 and r.status_code in (400, 429):
+            body.pop("tools", None)  # search quota hit or unsupported: retry without web search
+            continue
+        raise RuntimeError(f"Gemini API failed ({r.status_code}): {r.text[:300]}")
+    cands = r.json().get("candidates") or [{}]
+    parts = (cands[0].get("content") or {}).get("parts", [])
+    return parse_reply_json("".join(p.get("text", "") for p in parts))
+
+
+def ask_claude(system, user):
     messages = [{"role": "user", "content": user}]
     headers = {
         "x-api-key": os.environ["ANTHROPIC_API_KEY"].strip(),
@@ -285,7 +342,7 @@ def parse_reply_json(text):
         d = {}
     cat = str(d.get("category", "")).lower()
     if cat not in ("simple", "factual", "sensitive", "spam", "ignore"):
-        return {"category": "sensitive", "reply": "", "reason": "Could not read Claude's answer: " + text[:200]}
+        return {"category": "sensitive", "reply": "", "reason": "Could not read the AI answer: " + text[:200]}
     reply = re.sub(r"^\s*@[\w.\-]+\s*", "", str(d.get("reply", ""))).strip()
     return {"category": cat, "reply": reply, "reason": str(d.get("reason", ""))}
 
@@ -375,7 +432,7 @@ def handle_message(yt, state, m):
 # ----------------------------------------------------------------- main
 def handle_comment(yt, state, tid, th, c):
     title = yt.video_title(th["video"])
-    draft = ask_claude(title, th, c)
+    draft = ask_ai(title, th, c)
     cat, reply = draft["category"], draft["reply"]
 
     if cat == "ignore":
