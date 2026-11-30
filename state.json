@@ -1,11 +1,27 @@
 {
  "edits": {},
- "fails": {
-  "Ugwp5iM9KZqcjonXudV4AaABAg": 1,
-  "UgyuTHznnLUE-42yM9J4AaABAg": 1
- },
+ "fails": {},
  "handled": {},
- "pending": {},
+ "pending": {
+  "42461da3bc07": {
+   "author": "@anicma",
+   "comment_id": "Ugwp5iM9KZqcjonXudV4AaABAg",
+   "created": "2026-11-30T18:00:11.389561+00:00",
+   "reply": "Spot on, most modern historians place Mount Sinai in the Jabal al-Lawz range in northwestern Saudi Arabia rather than the traditional Sinai Peninsula! What other Biblical geography sites should we map out next?",
+   "text": "Spot on, most modern historians place Mount Sinai in the Jabal al-Lawz range in northwestern Saudi Arabia rather than the traditional Sinai Peninsula! What other Biblical geography sites should we map out next?",
+   "tg_msg": 5,
+   "thread_id": "Ugwp5iM9KZqcjonXudV4AaABAg"
+  },
+  "bc62ffe9eb15": {
+   "author": "@MacBernie2",
+   "comment_id": "UgyuTHznnLUE-42yM9J4AaABAg",
+   "created": "2026-11-30T17:58:59.267062+00:00",
+   "reply": "Tradition holds that the generation born in slavery had to pass away before reaching the Promised Land. Do you think the journey's length was more about physical distance or spiritual preparation?",
+   "text": "Tradition holds that the generation born in slavery had to pass away before reaching the Promised Land. Do you think the journey's length was more about physical distance or spiritual preparation?",
+   "tg_msg": 4,
+   "thread_id": "UgyuTHznnLUE-42yM9J4AaABAg"
+  }
+ },
  "since": "2026-11-29T17:55:22.449809+00:00",
  "tg_offset": 557472940,
  "watch": {
