@@ -244,6 +244,7 @@ def find_candidates(threads, my_id, my_names, state, since):
 # ----------------------------------------------------------------- AI drafting
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 _gemini_model = None
+_search_ok = True   # set False once Google refuses web search (free tier), to save time
 
 
 def ask_ai(title, th, target):
@@ -291,18 +292,24 @@ def ask_gemini(system, user):
         "system_instruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
     }
+    global _search_ok
     last = ""
     r = None
+    searched = False
     for model in gemini_models(key)[:6]:
         # first with web search (fact-checking), then without if search isn't allowed/available
-        for tools in ([{"google_search": {}}], None):
+        attempts = ([[{"google_search": {}}]] if _search_ok else []) + [None]
+        for tools in attempts:
             body = dict(base, tools=tools) if tools else base
+            searched = bool(tools)
             r = requests.post(f"{GEMINI}/models/{model}:generateContent", headers={"x-goog-api-key": key},
                               json=body, timeout=180)
             if r.ok:
                 break
             last = f"{model} ({r.status_code}): {r.text[:200]}"
             print(f"Gemini {last}")
+            if tools and r.status_code == 429 and "quota" in r.text.lower():
+                _search_ok = False  # free tier: no web search, don't keep asking
             if r.status_code in (500, 503, 404):
                 break  # model busy or missing: next model
         if r is not None and r.ok:
@@ -311,7 +318,12 @@ def ask_gemini(system, user):
         raise RuntimeError(f"All Gemini models failed. Last: {last}")
     cands = r.json().get("candidates") or [{}]
     parts = (cands[0].get("content") or {}).get("parts", [])
-    return parse_reply_json("".join(p.get("text", "") for p in parts))
+    draft = parse_reply_json("".join(p.get("text", "") for p in parts))
+    if not searched:
+        draft["reason"] = "NOT web-checked, verify facts. " + draft["reason"]
+        if draft["category"] == "factual":
+            draft["reason"] = "⚠️ " + draft["reason"]
+    return draft
 
 
 def ask_claude(system, user):
