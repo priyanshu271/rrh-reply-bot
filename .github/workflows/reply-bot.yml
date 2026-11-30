@@ -27,10 +27,12 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ vars.DRY_RUN }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           BACKLOG_HOURS: ${{ vars.BACKLOG_HOURS }}
         run: python bot.py
