@@ -261,48 +261,54 @@ def ask_ai(title, th, target):
     return ask_claude(system, user)
 
 
-def gemini_model(key):
-    """Use GEMINI_MODEL if set, otherwise pick the newest stable Flash model on the account."""
+def gemini_models(key):
+    """Models to try, best first: GEMINI_MODEL if set, then stable Flash models (newest first),
+    then Flash-Lite models, then Google's moving alias. Busy/limited models are skipped."""
     global _gemini_model
     if _gemini_model:
         return _gemini_model
-    forced = os.environ.get("GEMINI_MODEL", "").strip()
-    if forced:
-        _gemini_model = forced
-        return forced
-    r = requests.get(f"{GEMINI}/models", headers={"x-goog-api-key": key}, params={"pageSize": 1000}, timeout=30)
-    r.raise_for_status()
-    best = None
-    for m in r.json().get("models", []):
-        name = m["name"].split("/", 1)[-1]
-        if ("generateContent" not in m.get("supportedGenerationMethods", [])
-                or not re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-flash", name)):
-            continue  # skip lite/image/preview/tts variants
-        ver = float(re.match(r"gemini-(\d+(?:\.\d+)?)", name).group(1))
-        if not best or ver > best[0]:
-            best = (ver, name)
-    _gemini_model = best[1] if best else "gemini-flash-latest"
-    print(f"Using Gemini model {_gemini_model}")
+    forced = [m.strip() for m in os.environ.get("GEMINI_MODEL", "").split(",") if m.strip()]
+    found = []
+    try:
+        r = requests.get(f"{GEMINI}/models", headers={"x-goog-api-key": key}, params={"pageSize": 1000}, timeout=30)
+        r.raise_for_status()
+        for m in r.json().get("models", []):
+            name = m["name"].split("/", 1)[-1]
+            hit = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-flash(-lite)?", name)
+            if hit and "generateContent" in m.get("supportedGenerationMethods", []):
+                found.append((1 if hit.group(2) else 0, -float(hit.group(1)), name))
+    except requests.RequestException as e:
+        print(f"Could not list Gemini models: {e}")
+    ordered = forced + [n for _, _, n in sorted(found)] + ["gemini-flash-latest", "gemini-flash-lite-latest"]
+    _gemini_model = list(dict.fromkeys(ordered))  # dedupe, keep order
+    print("Gemini models to try:", ", ".join(_gemini_model[:6]))
     return _gemini_model
 
 
 def ask_gemini(system, user):
     key = os.environ["GEMINI_API_KEY"].strip()
-    model = gemini_model(key)
-    body = {
+    base = {
         "system_instruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
-        "tools": [{"google_search": {}}],   # lets it fact-check on the web
     }
-    for attempt in range(2):
-        r = requests.post(f"{GEMINI}/models/{model}:generateContent", headers={"x-goog-api-key": key},
-                          json=body, timeout=180)
-        if r.ok:
+    last = ""
+    r = None
+    for model in gemini_models(key)[:6]:
+        # first with web search (fact-checking), then without if search isn't allowed/available
+        for tools in ([{"google_search": {}}], None):
+            body = dict(base, tools=tools) if tools else base
+            r = requests.post(f"{GEMINI}/models/{model}:generateContent", headers={"x-goog-api-key": key},
+                              json=body, timeout=180)
+            if r.ok:
+                break
+            last = f"{model} ({r.status_code}): {r.text[:200]}"
+            print(f"Gemini {last}")
+            if r.status_code in (500, 503, 404):
+                break  # model busy or missing: next model
+        if r is not None and r.ok:
             break
-        if attempt == 0 and r.status_code in (400, 429):
-            body.pop("tools", None)  # search quota hit or unsupported: retry without web search
-            continue
-        raise RuntimeError(f"Gemini API failed ({r.status_code}): {r.text[:300]}")
+    else:
+        raise RuntimeError(f"All Gemini models failed. Last: {last}")
     cands = r.json().get("candidates") or [{}]
     parts = (cands[0].get("content") or {}).get("parts", [])
     return parse_reply_json("".join(p.get("text", "") for p in parts))
