@@ -243,8 +243,31 @@ def find_candidates(threads, my_id, my_names, state, since):
 
 # ----------------------------------------------------------------- AI drafting
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
+WIKI = "https://en.wikipedia.org/w/api.php"
+UA = {"User-Agent": "RRHReplyBot/1.0 (https://github.com/priyanshu271/rrh-reply-bot)"}
 _gemini_model = None
 _search_ok = True   # set False once Google refuses web search (free tier), to save time
+
+STEP1 = """
+## This step: classify and plan (do NOT write a factual reply yet)
+Return ONLY this JSON:
+{"category": "simple|factual|sensitive|spam|ignore",
+ "reply": "<only for simple: the reply. Otherwise empty>",
+ "searches": ["<up to 3 short Wikipedia search phrases to check the facts this reply would need>"],
+ "reason": "<one line>"}
+For factual/sensitive comments, leave "reply" empty. The facts will be checked against Wikipedia first.
+"""
+
+STEP2 = """
+## This step: write the reply using ONLY the Wikipedia extracts below
+- Every factual statement in your reply must be directly supported by the extracts. Do not add facts from memory.
+- If the extracts do not clearly support a good reply, set "supported" to false and leave "reply" empty.
+- If the commenter's claim is wrong or only partly right according to the extracts, say so politely.
+- Fringe/minority views must be described as such, exactly as the extracts do.
+Return ONLY this JSON:
+{"supported": true|false, "reply": "<reply text>", "sources": ["<titles of the extracts you used>"],
+ "reason": "<one line: which facts you checked, or why it can't be verified>"}
+"""
 
 
 def ask_ai(title, th, target):
@@ -252,11 +275,81 @@ def ask_ai(title, th, target):
     lines = "\n".join(f"[{c['author']}] {c['text']}" for c in convo)
     user = (
         f"Video: {title}\n\nThread (oldest first):\n{lines}\n\n"
-        f"Write the channel's reply to this comment by {target['author']}:\n\"{target['text']}\"\n\n"
-        "Return only the JSON object."
+        f"The comment to reply to, by {target['author']}:\n\"{target['text']}\""
     )
     with open(PROMPT_FILE, encoding="utf-8") as f:
-        system = f.read()
+        style = f.read()
+
+    plan = parse_json(ask_model(style + STEP1, user))
+    cat = str(plan.get("category", "")).lower()
+    if cat not in ("simple", "factual", "sensitive", "spam", "ignore"):
+        cat = "sensitive"
+    if cat in ("spam", "ignore"):
+        return {"category": cat, "reply": "", "reason": str(plan.get("reason", "")), "sources": []}
+    if cat == "simple":
+        return {"category": cat, "reply": clean_reply(plan.get("reply", "")),
+                "reason": str(plan.get("reason", "")), "sources": []}
+
+    queries = [str(q) for q in (plan.get("searches") or []) if str(q).strip()][:3] or [title]
+    sources = wiki_sources(queries)
+    if not sources:
+        return {"category": cat, "reply": "", "sources": [],
+                "reason": "❓ Could not find Wikipedia sources to verify. Reply yourself or skip."}
+    block = "\n\n".join(f"### {s['title']}\n{s['text']}" for s in sources)
+    ans = parse_json(ask_model(style + STEP2, user + "\n\nWikipedia extracts:\n\n" + block))
+    used = [s for s in sources if s["title"] in (ans.get("sources") or [])] or sources
+    if not ans.get("supported") or not str(ans.get("reply", "")).strip():
+        return {"category": cat, "reply": "", "sources": used,
+                "reason": "❓ Not verifiable from Wikipedia: " + str(ans.get("reason", ""))[:200]}
+    return {"category": cat, "reply": clean_reply(ans["reply"]), "sources": used,
+            "reason": "✔️ Checked against Wikipedia. " + str(ans.get("reason", ""))}
+
+
+def wiki_sources(queries, max_pages=4):
+    out, seen = [], set()
+    for q in queries:
+        try:
+            hits = requests.get(WIKI, headers=UA, timeout=20, params={
+                "action": "query", "list": "search", "srsearch": q, "srlimit": 2, "format": "json",
+            }).json().get("query", {}).get("search", [])
+        except (requests.RequestException, ValueError):
+            continue
+        for h in hits:
+            t = h["title"]
+            if t in seen or len(out) >= max_pages:
+                continue
+            seen.add(t)
+            try:
+                pages = requests.get(WIKI, headers=UA, timeout=20, params={
+                    "action": "query", "prop": "extracts", "explaintext": 1, "redirects": 1,
+                    "titles": t, "format": "json",
+                }).json()["query"]["pages"]
+            except (requests.RequestException, ValueError, KeyError):
+                continue
+            text = next(iter(pages.values())).get("extract", "")
+            if text:
+                out.append({"title": t, "url": "https://en.wikipedia.org/wiki/" + t.replace(" ", "_"),
+                            "text": relevant_part(text, q)})
+    return out
+
+
+def relevant_part(text, query, limit=3500):
+    """Intro plus the paragraphs that mention the search words most."""
+    paras = [p.strip() for p in text.split("\n") if len(p.strip()) > 60]
+    if not paras:
+        return text[:limit]
+    words = {w.lower() for w in re.findall(r"\w{4,}", query)}
+    intro = paras[0][:1200]
+    ranked = sorted(paras[1:], key=lambda p: -sum(w in p.lower() for w in words))
+    out = intro
+    for p in ranked:
+        if len(out) + len(p) > limit:
+            break
+        out += "\n" + p
+    return out
+
+
+def ask_model(system, user):
     if os.environ.get("GEMINI_API_KEY", "").strip():
         return ask_gemini(system, user)
     return ask_claude(system, user)
@@ -281,88 +374,57 @@ def gemini_models(key):
     except requests.RequestException as e:
         print(f"Could not list Gemini models: {e}")
     ordered = forced + [n for _, _, n in sorted(found)] + ["gemini-flash-latest", "gemini-flash-lite-latest"]
-    _gemini_model = list(dict.fromkeys(ordered))  # dedupe, keep order
+    _gemini_model = list(dict.fromkeys(ordered))
     print("Gemini models to try:", ", ".join(_gemini_model[:6]))
     return _gemini_model
 
 
 def ask_gemini(system, user):
+    """Returns the model's text. Busy models (503) and quota limits (429) fall through to the next model."""
     key = os.environ["GEMINI_API_KEY"].strip()
-    base = {
+    body = {
         "system_instruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": {"temperature": 0.3},
     }
-    global _search_ok
     last = ""
-    r = None
-    searched = False
     for model in gemini_models(key)[:6]:
-        # first with web search (fact-checking), then without if search isn't allowed/available
-        attempts = ([[{"google_search": {}}]] if _search_ok else []) + [None]
-        for tools in attempts:
-            body = dict(base, tools=tools) if tools else base
-            searched = bool(tools)
-            r = requests.post(f"{GEMINI}/models/{model}:generateContent", headers={"x-goog-api-key": key},
-                              json=body, timeout=180)
-            if r.ok:
-                break
-            last = f"{model} ({r.status_code}): {r.text[:200]}"
-            print(f"Gemini {last}")
-            if tools and r.status_code == 429 and "quota" in r.text.lower():
-                _search_ok = False  # free tier: no web search, don't keep asking
-            if r.status_code in (500, 503, 404):
-                break  # model busy or missing: next model
-        if r is not None and r.ok:
-            break
-    else:
-        raise RuntimeError(f"All Gemini models failed. Last: {last}")
-    cands = r.json().get("candidates") or [{}]
-    parts = (cands[0].get("content") or {}).get("parts", [])
-    draft = parse_reply_json("".join(p.get("text", "") for p in parts))
-    if not searched:
-        draft["reason"] = "NOT web-checked, verify facts. " + draft["reason"]
-        if draft["category"] == "factual":
-            draft["reason"] = "⚠️ " + draft["reason"]
-    return draft
+        r = requests.post(f"{GEMINI}/models/{model}:generateContent", headers={"x-goog-api-key": key},
+                          json=body, timeout=180)
+        if r.ok:
+            cands = r.json().get("candidates") or [{}]
+            parts = (cands[0].get("content") or {}).get("parts", [])
+            return "".join(p.get("text", "") for p in parts)
+        last = f"{model} ({r.status_code}): {r.text[:200]}"
+        print(f"Gemini {last}")
+    raise RuntimeError(f"All Gemini models failed. Last: {last}")
 
 
 def ask_claude(system, user):
-    messages = [{"role": "user", "content": user}]
     headers = {
         "x-api-key": os.environ["ANTHROPIC_API_KEY"].strip(),
         "anthropic-version": "2023-06-01",
         "content-type": "application/json",
     }
-    text = ""
-    for _ in range(4):  # loop handles pause_turn during web searches
-        r = requests.post(
-            "https://api.anthropic.com/v1/messages", headers=headers, timeout=180,
-            json={
-                "model": MODEL, "max_tokens": 1500, "system": system, "messages": messages,
-                "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 3}],
-            },
-        )
-        if not r.ok:
-            raise RuntimeError(f"Claude API failed ({r.status_code}): {r.text[:300]}")
-        data = r.json()
-        text = "".join(b.get("text", "") for b in data["content"] if b.get("type") == "text")
-        if data.get("stop_reason") != "pause_turn":
-            break
-        messages = [messages[0], {"role": "assistant", "content": data["content"]}]
-    return parse_reply_json(text)
+    r = requests.post("https://api.anthropic.com/v1/messages", headers=headers, timeout=180, json={
+        "model": MODEL, "max_tokens": 1500, "system": system,
+        "messages": [{"role": "user", "content": user}],
+    })
+    if not r.ok:
+        raise RuntimeError(f"Claude API failed ({r.status_code}): {r.text[:300]}")
+    return "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
 
 
-def parse_reply_json(text):
-    m = re.search(r"\{.*\}", text, re.S)
+def parse_json(text):
+    m = re.search(r"\{.*\}", text or "", re.S)
     try:
-        d = json.loads(m.group(0)) if m else {}
+        return json.loads(m.group(0)) if m else {}
     except json.JSONDecodeError:
-        d = {}
-    cat = str(d.get("category", "")).lower()
-    if cat not in ("simple", "factual", "sensitive", "spam", "ignore"):
-        return {"category": "sensitive", "reply": "", "reason": "Could not read the AI answer: " + text[:200]}
-    reply = re.sub(r"^\s*@[\w.\-]+\s*", "", str(d.get("reply", ""))).strip()
-    return {"category": cat, "reply": reply, "reason": str(d.get("reason", ""))}
+        return {}
+
+
+def clean_reply(text):
+    return re.sub(r"^\s*@[\w.\-]+\s*", "", str(text)).strip()
 
 
 def can_autopost(draft, comment_text):
@@ -472,8 +534,11 @@ def handle_comment(yt, state, tid, th, c):
 
     key = short_key(c["id"])
     label = {"simple": "simple", "factual": "📚 factual", "sensitive": "⚠️ sensitive"}.get(cat, cat)
+    src = "\n".join(f"📖 {s['url']}" for s in draft.get("sources", [])[:3])
+    body = (f"🎬 {title}\n💬 {c['author']}: {c['text'][:700]}\n\n🤖 Draft ({label}):\n"
+            f"{text or '(no draft: write your own with ✏️ Edit, or Skip)'}\n\nℹ️ {draft['reason'][:300]}")
     msg = tg_send(
-        f"🎬 {title}\n💬 {c['author']}: {c['text'][:700]}\n\n🤖 Draft ({label}):\n{text or '(no draft)'}\n\nℹ️ {draft['reason'][:300]}",
+        body + (f"\n\nSources:\n{src}" if src else ""),
         buttons=[[{"text": "✅ Post", "callback_data": f"ok:{key}"},
                   {"text": "✏️ Edit", "callback_data": f"ed:{key}"},
                   {"text": "❌ Skip", "callback_data": f"sk:{key}"}]],
