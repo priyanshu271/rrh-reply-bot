@@ -2,7 +2,7 @@ name: Comment reply bot
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may run it a few minutes late)
+    - cron: "17 * * * *"     # every hour at :17 (off the busy top of the hour)
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 concurrency:
