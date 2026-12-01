@@ -2,7 +2,8 @@
  "edits": {},
  "fails": {},
  "handled": {
-  "Ugwp5iM9KZqcjonXudV4AaABAg": "2026-11-30T18:04:10.137504+00:00"
+  "Ugwp5iM9KZqcjonXudV4AaABAg": "2026-11-30T18:04:10.137504+00:00",
+  "Ugx3pDje9jw7jgs_ON94AaABAg": "2026-12-01T07:46:09.947026+00:00"
  },
  "pending": {
   "bc62ffe9eb15": {
@@ -13,6 +14,42 @@
    "text": "Tradition holds that the generation born in slavery had to pass away before reaching the Promised Land. Do you think the journey's length was more about physical distance or spiritual preparation?",
    "tg_msg": 4,
    "thread_id": "UgyuTHznnLUE-42yM9J4AaABAg"
+  },
+  "d081160ed290": {
+   "author": "@danieljosing8335",
+   "comment_id": "UgzNGAuUQ7jKdeYRKip4AaABAg",
+   "created": "2026-12-01T07:49:16.866443+00:00",
+   "reply": "Close! That reference is actually in Galatians 4 rather than Acts, where Paul mentions Mount Sinai in Arabia. However, scholars note that 'Arabia' back then referred to the Nabataean Kingdom, which included the Sinai Peninsula as well. Which location for Mount Sinai do you think fits best?",
+   "text": "Close! That reference is actually in Galatians 4 rather than Acts, where Paul mentions Mount Sinai in Arabia. However, scholars note that 'Arabia' back then referred to the Nabataean Kingdom, which included the Sinai Peninsula as well. Which location for Mount Sinai do you think fits best?",
+   "tg_msg": 11,
+   "thread_id": "UgzNGAuUQ7jKdeYRKip4AaABAg"
+  },
+  "d2a41ebd5d44": {
+   "author": "@mitielidriso4877",
+   "comment_id": "UgzopwXUzJJCWbVbhSx4AaABAg",
+   "created": "2026-12-01T07:45:56.142390+00:00",
+   "reply": "Greetings to Saudi Arabia! Are you a fan of the theory that places Mount Sinai in ancient Midian?",
+   "text": "Greetings to Saudi Arabia! Are you a fan of the theory that places Mount Sinai in ancient Midian?",
+   "tg_msg": 10,
+   "thread_id": "UgzopwXUzJJCWbVbhSx4AaABAg"
+  },
+  "d91e235449b8": {
+   "author": "@johnlowry2278",
+   "comment_id": "Ugwh6o8J1GWgHbza2LZ4AaABAg",
+   "created": "2026-12-01T07:45:14.970398+00:00",
+   "reply": "",
+   "text": "",
+   "tg_msg": 8,
+   "thread_id": "Ugwh6o8J1GWgHbza2LZ4AaABAg"
+  },
+  "f74dd45e8083": {
+   "author": "@PrinceAmleth",
+   "comment_id": "UgxKLBQEqJqE7RKfEa54AaABAg",
+   "created": "2026-12-01T07:45:40.137669+00:00",
+   "reply": "Appreciate the feedback—was it the volume balance or the sound choices themselves?",
+   "text": "Appreciate the feedback—was it the volume balance or the sound choices themselves?",
+   "tg_msg": 9,
+   "thread_id": "UgxKLBQEqJqE7RKfEa54AaABAg"
   }
  },
  "since": "2026-11-29T17:55:22.449809+00:00",
@@ -30,7 +67,7 @@
   "Ugwl9W4ommycxYTMnv54AaABAg": "2026-11-23T16:44:26+00:00",
   "UgwmZRrv4VWXffeKGDB4AaABAg": "2026-11-15T16:56:18+00:00",
   "UgwoyrwfiS3KmWbwW0d4AaABAg": "2026-11-25T03:58:37+00:00",
-  "Ugwp5iM9KZqcjonXudV4AaABAg": "2026-11-30T18:04:10.137479+00:00",
+  "Ugwp5iM9KZqcjonXudV4AaABAg": "2026-11-30T18:19:55+00:00",
   "Ugws4Hpvkw_62BOh1kV4AaABAg": "2026-11-30T16:19:30+00:00",
   "UgwsPKWWKp3HHxU08CF4AaABAg": "2026-11-29T15:21:37+00:00",
   "UgwvfxptAB7YRfXXrAp4AaABAg": "2026-11-11T15:03:01+00:00",
@@ -61,6 +98,7 @@
   "UgykS0w2WXzxQyJl_dt4AaABAg": "2026-11-11T16:50:09+00:00",
   "UgyrNB6HJb9qadppF7h4AaABAg": "2026-11-07T04:07:27+00:00",
   "UgysmJHCoy5TK7UA5AJ4AaABAg": "2026-11-23T16:52:10+00:00",
+  "UgyuTHznnLUE-42yM9J4AaABAg": "2026-11-30T18:16:26+00:00",
   "UgywXDTRec5dMu_GwTd4AaABAg": "2026-11-21T07:41:52+00:00",
   "Ugywuvb2L0uaUJdIdB14AaABAg": "2026-11-03T11:27:03+00:00",
   "Ugyxtc8_zCs2iypNnCp4AaABAg": "2026-11-12T14:28:04+00:00",
