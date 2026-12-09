@@ -2,13 +2,18 @@
  "edits": {},
  "fails": {},
  "handled": {
+  "Ugw3j8QZVaNA0L9eB0l4AaABAg": "2026-12-09T21:02:23.035872+00:00",
+  "UgwL6hqwz3cfcU_Hq-F4AaABAg": "2026-12-09T21:02:21.913264+00:00",
   "Ugwh6o8J1GWgHbza2LZ4AaABAg": "2026-12-08T20:28:58.635071+00:00",
   "Ugwp5iM9KZqcjonXudV4AaABAg": "2026-11-30T18:04:10.137504+00:00",
   "Ugx3pDje9jw7jgs_ON94AaABAg": "2026-12-01T07:46:09.947026+00:00",
   "UgxKLBQEqJqE7RKfEa54AaABAg": "2026-12-08T20:28:59.756730+00:00",
+  "UgyN8ui-dh3bbb6CSod4AaABAg.AdGLx4edx4VAdtlTPE7UyA": "2026-12-09T21:02:18.414637+00:00",
   "UgyuTHznnLUE-42yM9J4AaABAg": "2026-12-07T21:58:18.691751+00:00",
+  "Ugz8R_VvwTJ3tnysKD94AaABAg.Ad6fuNkDJR-AdtzhaJILKK": "2026-12-09T21:02:20.775610+00:00",
   "UgzNGAuUQ7jKdeYRKip4AaABAg": "2026-12-08T20:28:56.174348+00:00",
-  "UgzopwXUzJJCWbVbhSx4AaABAg": "2026-12-08T20:28:57.488029+00:00"
+  "UgzopwXUzJJCWbVbhSx4AaABAg": "2026-12-08T20:28:57.488029+00:00",
+  "UgzpcfbBXuyuVMTRvOh4AaABAg.AdqC9LU9PXSAduXBxAovA0": "2026-12-09T21:02:19.664498+00:00"
  },
  "pending": {
   "35ee301feb4f": {
@@ -20,24 +25,6 @@
    "tg_msg": 19,
    "thread_id": "Ugz8R_VvwTJ3tnysKD94AaABAg"
   },
-  "4aedf40182b0": {
-   "author": "@alexnovack4569",
-   "comment_id": "UgyN8ui-dh3bbb6CSod4AaABAg.AdGLx4edx4VAdtlTPE7UyA",
-   "created": "2026-12-02T13:10:29.972080+00:00",
-   "reply": "",
-   "text": "",
-   "tg_msg": 13,
-   "thread_id": "UgyN8ui-dh3bbb6CSod4AaABAg"
-  },
-  "710ff7023187": {
-   "author": "@danieljosing8335",
-   "comment_id": "UgzpcfbBXuyuVMTRvOh4AaABAg.AdqC9LU9PXSAduXBxAovA0",
-   "created": "2026-12-02T13:10:58.067462+00:00",
-   "reply": "A popular theory lately! Which of the Saudi sites do you find most convincing? 🏜️",
-   "text": "@danieljosing8335 A popular theory lately! Which of the Saudi sites do you find most convincing? 🏜️",
-   "tg_msg": 16,
-   "thread_id": "UgzpcfbBXuyuVMTRvOh4AaABAg"
-  },
   "73312ae37794": {
    "author": "@HiddenWhyDecoded",
    "comment_id": "UgzpOXRhJBHFfYdSbsZ4AaABAg.Adt9ofoCHDDAe3ukpwklf1",
@@ -47,15 +34,6 @@
    "tg_msg": 21,
    "thread_id": "UgzpOXRhJBHFfYdSbsZ4AaABAg"
   },
-  "7c99afa38a2c": {
-   "author": "@FA-gp4ft",
-   "comment_id": "Ugz8R_VvwTJ3tnysKD94AaABAg.Ad6fuNkDJR-AdtzhaJILKK",
-   "created": "2026-12-02T13:10:37.149075+00:00",
-   "reply": "Amen to that! We definitely got the better end of the timeline. 😅",
-   "text": "@FA-gp4ft Amen to that! We definitely got the better end of the timeline. 😅",
-   "tg_msg": 14,
-   "thread_id": "Ugz8R_VvwTJ3tnysKD94AaABAg"
-  },
   "85f2c698c924": {
    "author": "@anthonyheavner4562",
    "comment_id": "UgwxZWSqum4M5Q3QQc54AaABAg",
@@ -64,15 +42,6 @@
    "text": "It really is remarkable how that path traced from Galilee down along the River Jordan to Jerusalem. Which part of that journey stands out most to you?",
    "tg_msg": 18,
    "thread_id": "UgwxZWSqum4M5Q3QQc54AaABAg"
-  },
-  "8797dca261b8": {
-   "author": "@manuelnunes3265",
-   "comment_id": "UgwL6hqwz3cfcU_Hq-F4AaABAg",
-   "created": "2026-12-02T13:09:57.080344+00:00",
-   "reply": "Fair point, though the Portuguese did face stiff resistance from the Red Flag Fleet led by Zheng Yi Sao and Zhang Bao in 1809! Did you know the Portuguese fleet used modern rifled cannon against them?",
-   "text": "Fair point, though the Portuguese did face stiff resistance from the Red Flag Fleet led by Zheng Yi Sao and Zhang Bao in 1809! Did you know the Portuguese fleet used modern rifled cannon against them?",
-   "tg_msg": 12,
-   "thread_id": "UgwL6hqwz3cfcU_Hq-F4AaABAg"
   },
   "b08f18fa7d7e": {
    "author": "@FA-gp4ft",
@@ -91,15 +60,6 @@
    "text": "The concept is actually an ancient religious tradition rather than a modern invention—it first appears in the Book of Genesis and is also referenced in ancient records and the Quran regarding the land of Canaan. Have you looked into how earlier Abrahamic scriptures describe it?",
    "tg_msg": 17,
    "thread_id": "UgwoqA_02yiKFFt_RnZ4AaABAg"
-  },
-  "beeba6777b21": {
-   "author": "@faaizahmed5773",
-   "comment_id": "Ugw3j8QZVaNA0L9eB0l4AaABAg",
-   "created": "2026-12-02T13:10:49.372078+00:00",
-   "reply": "Fair point, the Ottomans actually recovered Eastern Thrace, including Adrianople and Kırklareli, during the Second Balkan War under the 1913 Treaty of Constantinople. Did you spot any other border details that stood out? 🗺️",
-   "text": "Fair point, the Ottomans actually recovered Eastern Thrace, including Adrianople and Kırklareli, during the Second Balkan War under the 1913 Treaty of Constantinople. Did you spot any other border details that stood out? 🗺️",
-   "tg_msg": 15,
-   "thread_id": "Ugw3j8QZVaNA0L9eB0l4AaABAg"
   }
  },
  "since": "2026-11-29T17:55:22.449809+00:00",
@@ -185,6 +145,7 @@
   "UgzpcfbBXuyuVMTRvOh4AaABAg": "2026-12-02T14:23:08+00:00",
   "UgzqpTIGynLxqBoendt4AaABAg": "2026-11-29T05:53:58+00:00",
   "Ugzr2UzZy4NwxDs5_394AaABAg": "2026-11-29T15:01:59+00:00",
+  "UgzuKX0OeL7ZKc54Rg54AaABAg": "2026-12-09T16:44:14+00:00",
   "UgzulG79LG3mbx-pa3N4AaABAg": "2026-12-03T14:50:04+00:00",
   "UgzwYDDW6RDfG2KdWgJ4AaABAg": "2026-11-29T15:06:44+00:00"
  }
