@@ -24,6 +24,7 @@
   "UgzpOXRhJBHFfYdSbsZ4AaABAg.Adt9ofoCHDDAe3ukpwklf1": "2026-12-13T17:46:53.683710+00:00",
   "UgzpcfbBXuyuVMTRvOh4AaABAg.AdqC9LU9PXSAduXBxAovA0": "2026-12-09T21:02:19.664498+00:00"
  },
+ "last_error": "HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=30)",
  "pending": {
   "1b341e438d08": {
    "author": "@dromrai",
