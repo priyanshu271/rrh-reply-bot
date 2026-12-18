@@ -1,8 +1,7 @@
 {
  "edits": {},
  "fails": {
-  "UgwTp3vvR_8I0TzoAtt4AaABAg": 1,
-  "UgxYsc43hZb6oLVHkUl4AaABAg": 1
+  "UgwTp3vvR_8I0TzoAtt4AaABAg": 1
  },
  "handled": {
   "Ugw3j8QZVaNA0L9eB0l4AaABAg": "2026-12-09T21:02:23.035872+00:00",
@@ -35,6 +34,15 @@
    "text": "YouTube filters can be weirdly picky sometimes — what were you trying to share?",
    "tg_msg": 40,
    "thread_id": "Ugzcu1BIPapGqNwBO5J4AaABAg"
+  },
+  "523920ba7b72": {
+   "author": "@youcrom",
+   "comment_id": "UgxYsc43hZb6oLVHkUl4AaABAg",
+   "created": "2026-12-18T22:52:30.940450+00:00",
+   "reply": "Actually, Finland was an integrated part of the Swedish realm from the Middle Ages all the way to 1809, not just the coast. After the 1808–1809 war, it was ceded to the Russian Empire and ruled by the Russian Tsar as an autonomous Grand Duchy until 1917. Did you know Alexander I pledged to keep its Swedish laws at the 1809 Diet of Porvoo?",
+   "text": "Actually, Finland was an integrated part of the Swedish realm from the Middle Ages all the way to 1809, not just the coast. After the 1808–1809 war, it was ceded to the Russian Empire and ruled by the Russian Tsar as an autonomous Grand Duchy until 1917. Did you know Alexander I pledged to keep its Swedish laws at the 1809 Diet of Porvoo?",
+   "tg_msg": 47,
+   "thread_id": "UgxYsc43hZb6oLVHkUl4AaABAg"
   },
   "716dd3760114": {
    "author": "@dromrai",
