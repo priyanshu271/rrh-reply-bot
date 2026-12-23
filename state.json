@@ -17,6 +17,7 @@
   "UgxlgvSOum-JSvsWVJl4AaABAg": "2026-12-11T20:55:52.965381+00:00",
   "UgxxvJvezFopzZZR2xF4AaABAg": "2026-12-20T06:21:54.748163+00:00",
   "Ugy9yehZEFBAUuJ-bPN4AaABAg.AeMndfDSAv1AePWGr9Qitv": "2026-12-22T08:56:21.849596+00:00",
+  "Ugy9yehZEFBAUuJ-bPN4AaABAg.AeMndfDSAv1AeRiYijbuR_": "2026-12-23T17:19:29.102089+00:00",
   "UgyN8ui-dh3bbb6CSod4AaABAg.AdGLx4edx4VAdtlTPE7UyA": "2026-12-09T21:02:18.414637+00:00",
   "UgyUWuuwDgmsJHIPlAl4AaABAg": "2026-12-20T06:21:53.284742+00:00",
   "UgyVL_xRwjz3BCC3c7V4AaABAg": "2026-12-22T08:56:13.834235+00:00",
@@ -34,7 +35,6 @@
   "UgzpOXRhJBHFfYdSbsZ4AaABAg.Adt9ofoCHDDAe3ukpwklf1": "2026-12-13T17:46:53.683710+00:00",
   "UgzpcfbBXuyuVMTRvOh4AaABAg.AdqC9LU9PXSAduXBxAovA0": "2026-12-09T21:02:19.664498+00:00"
  },
- "last_error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
  "pending": {
   "523920ba7b72": {
    "author": "@youcrom",
@@ -44,15 +44,6 @@
    "text": "Actually, Finland was an integrated part of the Swedish realm from the Middle Ages all the way to 1809, not just the coast. After the 1808–1809 war, it was ceded to the Russian Empire and ruled by the Russian Tsar as an autonomous Grand Duchy until 1917. Did you know Alexander I pledged to keep its Swedish laws at the 1809 Diet of Porvoo?",
    "tg_msg": 47,
    "thread_id": "UgxYsc43hZb6oLVHkUl4AaABAg"
-  },
-  "716dd3760114": {
-   "author": "@dromrai",
-   "comment_id": "Ugy9yehZEFBAUuJ-bPN4AaABAg.AeMndfDSAv1AeRiYijbuR_",
-   "created": "2026-12-16T12:31:21.859257+00:00",
-   "reply": "It sounds like a wonderful spot to call home! Sometimes the best history is the quiet kind right on your doorstep. Do you have a favourite castle or ruin tucked away round there?",
-   "text": "@dromrai It sounds like a wonderful spot to call home! Sometimes the best history is the quiet kind right on your doorstep. Do you have a favourite castle or ruin tucked away round there?",
-   "tg_msg": 46,
-   "thread_id": "Ugy9yehZEFBAUuJ-bPN4AaABAg"
   },
   "b6516de1fa57": {
    "author": "@Dommanso",
@@ -90,7 +81,6 @@
   "Ugw_7OGDps2uvNSxWvV4AaABAg": "2026-12-19T17:03:50+00:00",
   "UgwbfCgLsVFXliVKliZ4AaABAg": "2026-11-29T14:14:54+00:00",
   "Ugwh6o8J1GWgHbza2LZ4AaABAg": "2026-12-01T14:50:55+00:00",
-  "Ugwl9W4ommycxYTMnv54AaABAg": "2026-11-23T16:44:26+00:00",
   "UgwlJIURiJuVQuosnI14AaABAg": "2026-12-01T18:36:57+00:00",
   "UgwoyrwfiS3KmWbwW0d4AaABAg": "2026-11-25T03:58:37+00:00",
   "Ugwp5iM9KZqcjonXudV4AaABAg": "2026-11-30T18:19:55+00:00",
@@ -132,7 +122,6 @@
   "UgyVL_xRwjz3BCC3c7V4AaABAg": "2026-12-15T05:19:09+00:00",
   "Ugym4nDbJm7_V8WuAid4AaABAg": "2026-12-03T14:43:22+00:00",
   "Ugyp1yhzMqySs3-I5YF4AaABAg": "2026-12-14T17:17:28+00:00",
-  "UgysmJHCoy5TK7UA5AJ4AaABAg": "2026-11-23T16:52:10+00:00",
   "UgyuTHznnLUE-42yM9J4AaABAg": "2026-11-30T18:16:26+00:00",
   "UgyucoMjgEz-Ob0eidB4AaABAg": "2026-12-13T10:50:22+00:00",
   "Ugyz2WcYNFkt4tUVxSB4AaABAg": "2026-11-29T16:17:13+00:00",
@@ -150,6 +139,7 @@
   "UgzNTKx5Du5hgW2BGox4AaABAg": "2026-12-19T16:15:45+00:00",
   "UgzOdyzCdWoeE4FE9EF4AaABAg": "2026-11-26T16:35:52+00:00",
   "UgzQ4Qcnp2okfjAHS6Z4AaABAg": "2026-11-29T05:57:47+00:00",
+  "UgzR-56KYU4Azw7SyfN4AaABAg": "2026-12-23T12:50:52+00:00",
   "UgzT4baXi_FKj2e9-gR4AaABAg": "2026-11-28T01:24:51+00:00",
   "UgzTFHmP1dB9OaeWLNJ4AaABAg": "2026-12-15T05:19:53+00:00",
   "UgzVTwiT8ebD31BABzV4AaABAg": "2026-12-19T14:15:24+00:00",
