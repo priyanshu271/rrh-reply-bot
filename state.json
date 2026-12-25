@@ -1,7 +1,8 @@
 {
  "edits": {},
  "fails": {
-  "UgwTp3vvR_8I0TzoAtt4AaABAg": 1
+  "UgwTp3vvR_8I0TzoAtt4AaABAg": 1,
+  "UgxxsMtt3QMqqaCO9al4AaABAg": 1
  },
  "handled": {
   "Ugw3j8QZVaNA0L9eB0l4AaABAg": "2026-12-09T21:02:23.035872+00:00",
@@ -45,6 +46,15 @@
    "tg_msg": 47,
    "thread_id": "UgxYsc43hZb6oLVHkUl4AaABAg"
   },
+  "7bb40e28101c": {
+   "author": "@darius8068",
+   "comment_id": "Ugw7nafh-0cZcl5chZp4AaABAg",
+   "created": "2026-12-25T17:51:13.871682+00:00",
+   "reply": "Spot on — early Magyars had strong Turkic heritage and Khazar influences before settling the Carpathian Basin around 895. In fact, 10th-century Byzantine sources called the realm 'Tourkia', and Árpád dynasty princes bore Turkic names. Did you know the word 'Hungary' itself is believed to come from On-Oğur?",
+   "text": "Spot on — early Magyars had strong Turkic heritage and Khazar influences before settling the Carpathian Basin around 895. In fact, 10th-century Byzantine sources called the realm 'Tourkia', and Árpád dynasty princes bore Turkic names. Did you know the word 'Hungary' itself is believed to come from On-Oğur?",
+   "tg_msg": 62,
+   "thread_id": "Ugw7nafh-0cZcl5chZp4AaABAg"
+  },
   "91ae0b53dfe9": {
    "author": "@eidorm.7953",
    "comment_id": "UgzR-56KYU4Azw7SyfN4AaABAg.AelAe-eQBn5Aentlw0kEQZ",
@@ -53,6 +63,15 @@
    "text": "@eidorm.7953 Fair point, and it wasn't just the Byzantines—recurring waves of the plague hit both empires hard, even killing the Sasanian ruler Kavad II in 628. Without those demographic losses on top of the wars, do you think either empire could have held the line?",
    "tg_msg": 60,
    "thread_id": "UgzR-56KYU4Azw7SyfN4AaABAg"
+  },
+  "93fab4bb0af3": {
+   "author": "@zsoltkarika9202",
+   "comment_id": "UgzTfUKDxrjeragltIJ4AaABAg",
+   "created": "2026-12-25T17:55:55.770827+00:00",
+   "reply": "",
+   "text": "",
+   "tg_msg": 63,
+   "thread_id": "UgzTfUKDxrjeragltIJ4AaABAg"
   },
   "b6516de1fa57": {
    "author": "@Dommanso",
@@ -112,7 +131,6 @@
   "UgxAPzF2x7XVN-XAj2d4AaABAg": "2026-12-14T03:33:25+00:00",
   "UgxApVNrKUpzEpveTKV4AaABAg": "2026-11-29T14:15:44+00:00",
   "UgxC1WVq97EK9QCrsAR4AaABAg": "2026-11-29T14:15:17+00:00",
-  "UgxC2i_BI110iyJfYJd4AaABAg": "2026-11-25T17:51:11+00:00",
   "UgxCcCoH61TuC4mVe9B4AaABAg": "2026-11-29T15:06:02+00:00",
   "UgxFD4tJrmLBOLD_jxd4AaABAg": "2026-11-28T13:33:17+00:00",
   "UgxKLBQEqJqE7RKfEa54AaABAg": "2026-12-01T14:51:27+00:00",
@@ -148,6 +166,7 @@
   "Ugz-wq7BaTaODBC6NU94AaABAg": "2026-11-29T05:58:12+00:00",
   "Ugz0o3m6VsJFvHKDvcB4AaABAg": "2026-11-26T15:15:59+00:00",
   "Ugz15Zny-ODahtnrK6t4AaABAg": "2026-11-29T14:14:13+00:00",
+  "Ugz1xQqRCKunIrFomMZ4AaABAg": "2026-12-25T11:48:36+00:00",
   "Ugz5MKHy3iB6AVd7RTZ4AaABAg": "2026-11-29T05:56:11+00:00",
   "Ugz5tapn2Ghgh7XJE_x4AaABAg": "2026-11-29T05:55:58+00:00",
   "Ugz8R_VvwTJ3tnysKD94AaABAg": "2026-12-08T17:26:55+00:00",
